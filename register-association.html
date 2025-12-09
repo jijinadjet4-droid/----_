@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إنشاء حساب / تسجيل الدخول — يد العون</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md space-y-8">
+
+    <!-- إنشاء حساب -->
+    <div id="signup-form" class="bg-white p-8 rounded-2xl shadow-xl">
+      <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+        إنشاء حساب جمعية
+      </h1>
+      <form class="space-y-5">
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">اسم الجمعية</label>
+          <input type="text" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="مثال: جمعية الرحمة">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">البريد الإلكتروني</label>
+          <input type="email" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="example@gmail.com">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">رقم الهاتف</label>
+          <input type="text" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="06xxxxxxxx">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">الولاية</label>
+          <select class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option>اختر الولاية</option>
+            <option>البيض</option>
+            <option>المغير</option>
+            <option>بسكرة</option>
+            <option>الجلفة</option>
+            <option>سطيف</option>
+            <option>البليدة</option>
+            <option>البويرة</option>
+            <option>تيزي وزو</option>
+            <option>تيارت</option>
+            <option>تلمسان</option>
+            <option>سعيدة</option>
+            
+          </select>
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">كلمة المرور</label>
+          <input type="password" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="********">
+        </div>
+        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold text-lg shadow-lg transition">
+          إنشاء الحساب
+        </button>
+      </form>
+      <p class="text-center text-sm text-gray-600 mt-5">
+        هل تملك حساب بالفعل؟  
+        <span id="show-login" class="text-blue-600 font-semibold hover:underline cursor-pointer">تسجيل الدخول</span>
+      </p>
+    </div>
+
+    <!-- تسجيل الدخول -->
+    <div id="login-form" class="bg-white p-8 rounded-2xl shadow-xl hidden">
+      <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+        تسجيل الدخول للجمعيات
+      </h1>
+      <form class="space-y-5">
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">البريد الإلكتروني</label>
+          <input type="email" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="example@gmail.com">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">كلمة المرور</label>
+          <input type="password" class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="********">
+        </div>
+        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold text-lg shadow-lg transition">
+          تسجيل الدخول
+        </button>
+      </form>
+      <p class="text-center text-sm text-gray-600 mt-5">
+        لا تملك حساب؟  
+        <span id="show-signup" class="text-green-600 font-semibold hover:underline cursor-pointer">إنشاء حساب جمعية</span>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- سكربت للتحويل بين الفورمين -->
+  <script>
+    const signupForm = document.getElementById('signup-form');
+    const loginForm = document.getElementById('login-form');
+    const showLogin = document.getElementById('show-login');
+    const showSignup = document.getElementById('show-signup');
+
+    showLogin.addEventListener('click', () => {
+      signupForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    });
+
+    showSignup.addEventListener('click', () => {
+      loginForm.classList.add('hidden');
+      signupForm.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
+
+
+
